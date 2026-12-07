@@ -66,9 +66,13 @@ tcproute:
 # Must fall inside the MetalLB pool 'first-pool' (192.168.95.50-192.168.95.60).
 service:
   loadBalancerIP: "192.168.95.51"
+  # Local keeps the client source IP; MetalLB then announces the VIP from a node with a ready proxy pod.
+  externalTrafficPolicy: Local
 
 # envoyproxy/gateway-helm chart tolerations (single-node cluster with GPU taint)
 deployment:
+  # Data-plane (Envoy proxy) replicas. 2+ adds pod anti-affinity (one per node) and a PodDisruptionBudget.
+  replicas: 1
   pod:
     tolerations:
       - key: "nvidia.com/gpu"
