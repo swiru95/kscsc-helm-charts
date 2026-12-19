@@ -18,7 +18,7 @@ backend:
     port: 8000
 cors:
   origins:
-  - https://myfinance.kscsc.local
+  - https://myfinance.example.internal
 # Entra ID SSO: authorization code + PKCE in the browser, token validation in
 # the backend. A public client has no secret, and both ids below travel in the
 # address bar during sign-in, so neither is a credential and neither needs a
@@ -47,7 +47,7 @@ frontend:
     port: 3000
 gateway:
   apiPathPrefix: /api
-  hostname: myfinance.kscsc.local
+  hostname: myfinance.example.internal
   httpDirect: false
   httpListenerName: http
   httpsListenerName: https
@@ -66,7 +66,7 @@ networkPolicy:
       app.kubernetes.io/name: envoy
 llm:
   enabled: true
-  baseUrl: https://llama.kscsc.local:8443
+  baseUrl: https://llama.example.internal:8443
   model: Thinker
   translateModel: Bielik
   # The key is deliberately NOT in this file. Create the Secret once, out of

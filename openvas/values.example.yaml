@@ -3,7 +3,7 @@
 # fill in the real password — never commit a real one to this public repo.
 
 gateway:
-  hostname: openvas.kscsc.local
+  hostname: openvas.example.internal
   serviceName: openvas-openvas
   servicePort: 8080
 

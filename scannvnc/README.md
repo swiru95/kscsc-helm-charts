@@ -17,9 +17,9 @@ tag convention used by `myfinance` (there is no in-cluster registry):
 cd ~/Projects/ScannVNC
 docker build -t ghcr.io/swiru95/scannvnc:0.1.1-local .
 docker save ghcr.io/swiru95/scannvnc:0.1.1-local -o /tmp/scannvnc.tar
-for ip in 192.168.95.10 192.168.95.11 192.168.95.12; do
-  scp -i ~/.ssh/claude_id_rsa -o IdentitiesOnly=yes /tmp/scannvnc.tar swiru@$ip:/tmp/
-  ssh -i ~/.ssh/claude_id_rsa -o IdentitiesOnly=yes swiru@$ip \
+for ip in 192.0.2.10 192.0.2.11 192.0.2.12; do
+  scp -i ~/.ssh/<key> -o IdentitiesOnly=yes /tmp/scannvnc.tar swiru@$ip:/tmp/
+  ssh -i ~/.ssh/<key> -o IdentitiesOnly=yes swiru@$ip \
     'sudo k3s ctr images import /tmp/scannvnc.tar && rm /tmp/scannvnc.tar'
 done
 ```
@@ -42,14 +42,14 @@ kubectl create job -n scannvnc --from=cronjob/scannvnc-scannvnc-ingest ingest-no
 kubectl logs -n scannvnc job/ingest-now
 ```
 
-## Exposure on scannvnc.kscsc.local
+## Exposure on scannvnc.example.internal
 
 Like every other app here, the hostname must be in **two** shared releases, or
 DNS/TLS will not match. Both edits are append-only:
 
-1. `coreDNS/values.yaml` → add `scannvnc.kscsc.local` under `hosts.envoy`
+1. `coreDNS/values.yaml` → add `scannvnc.example.internal` under `hosts.envoy`
    → `helm upgrade coredns-custom ./coreDNS -n kube-system`
-2. `envoy/values.yaml` → add `scannvnc.kscsc.local` under `certificate.dnsNames`
+2. `envoy/values.yaml` → add `scannvnc.example.internal` under `certificate.dnsNames`
    → `helm upgrade envoy-resources ./envoy -n envoy-gateway-system`
    (re-issues the shared gateway cert; existing SANs are preserved)
 

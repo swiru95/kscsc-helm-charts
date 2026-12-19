@@ -1,6 +1,6 @@
 # ☸️ KSCSC Kubernetes Helm Charts
 
-A curated collection of Helm charts for deploying security tools, AI infrastructure, PKI, and automation services on **K3s** (single-node, `192.168.95.50`).
+A curated collection of Helm charts for deploying security tools, AI infrastructure, PKI, and automation services on **K3s** (single-node, `192.0.2.50`).
 
 Custom-configured charts designed for ease of use, stability, and security hardening — all TLS certificates are automatically issued by an in-cluster Certificate Authority.
 
@@ -9,14 +9,14 @@ Custom-configured charts designed for ease of use, stability, and security harde
 ## 📐 Architecture
 
 ```
-Client ──DNS──▶ 192.168.95.50 ──▶ nginx ingress ──▶ Services
+Client ──DNS──▶ 192.0.2.50 ──▶ nginx ingress ──▶ Services
                                         │
                                    TLS certs from
                                         │
                         cert-manager ──ACME──▶ step-ca ──▶ KSCSC Intermediate CA ──▶ KSCSC Root CA
 ```
 
-All `*.kscsc.local` DNS is resolved **in-cluster** via a custom CoreDNS server block pointing to the ingress controller's ClusterIP — ACME challenges never leave the cluster.
+All `*.example.internal` DNS is resolved **in-cluster** via a custom CoreDNS server block pointing to the ingress controller's ClusterIP — ACME challenges never leave the cluster.
 
 ---
 
@@ -27,7 +27,7 @@ All `*.kscsc.local` DNS is resolved **in-cluster** via a custom CoreDNS server b
 | :--- | :--- | :--- |
 | **[step-ca](step-ca/)** | `step-ca` | Smallstep Certificate Authority — issues certs via ACME using your own intermediate CA |
 | **[cluster-issuer](cluster-issuer/)** | `cert-manager` | cert-manager + ACME ClusterIssuer — auto-issues TLS certs for all Ingresses |
-| **[coreDNS](coreDNS/)** | `kube-system` | Custom CoreDNS config — resolves `*.kscsc.local` to the ingress ClusterIP in-cluster |
+| **[coreDNS](coreDNS/)** | `kube-system` | Custom CoreDNS config — resolves `*.example.internal` to the ingress ClusterIP in-cluster |
 
 ### 🛡️ Security & Auditing
 | Chart | Namespace | Description |
@@ -59,15 +59,15 @@ All nginx ingresses are annotated with `cert-manager.io/cluster-issuer: "kscsc-c
 
 | Host | Chart | TLS |
 | :--- | :--- | :--- |
-| `ca.kscsc.local` | step-ca | ✅ Auto (cert-manager) |
-| `auth.kscsc.local` | oauth2-proxy | ✅ Auto (cert-manager) |
-| `ollama.kscsc.local` | ollama | ✅ Auto (cert-manager) |
-| `openui.kscsc.local` | openui | ✅ Auto (cert-manager) |
-| `splunk.kscsc.local` | splunk | ✅ Auto (cert-manager) |
-| `n8n.kscsc.local` | n8n | ✅ Auto (cert-manager) |
-| `bloodhound.kscsc.local` | bloodhound | ✅ Auto (cert-manager) |
-| `openvas.kscsc.local` | openvas | ✅ Auto (cert-manager) |
-| `myfinance.kscsc.local` | myfinance | ✅ Auto (cert-manager) |
+| `ca.example.internal` | step-ca | ✅ Auto (cert-manager) |
+| `auth.example.internal` | oauth2-proxy | ✅ Auto (cert-manager) |
+| `ollama.example.internal` | ollama | ✅ Auto (cert-manager) |
+| `openui.example.internal` | openui | ✅ Auto (cert-manager) |
+| `splunk.example.internal` | splunk | ✅ Auto (cert-manager) |
+| `n8n.example.internal` | n8n | ✅ Auto (cert-manager) |
+| `bloodhound.example.internal` | bloodhound | ✅ Auto (cert-manager) |
+| `openvas.example.internal` | openvas | ✅ Auto (cert-manager) |
+| `myfinance.example.internal` | myfinance | ✅ Auto (cert-manager) |
 
 ---
 
@@ -76,7 +76,7 @@ All nginx ingresses are annotated with `cert-manager.io/cluster-issuer: "kscsc-c
 ### Live values (`config/`, private)
 
 `config/` is a git submodule holding the real values for the kscsc cluster. It lives in a **private Azure DevOps repo**
-(`kswidrak/kscsc/iac-k3s`), so a public clone gets an empty `config/` — use each chart's `values.example.yaml`.
+(`<org>/<project>/iac-k3s`), so a public clone gets an empty `config/` — use each chart's `values.example.yaml`.
 Credentials there are Ansible-Vault encrypted overlays (`values/*.vault.yaml`).
 
 
@@ -84,14 +84,14 @@ Credentials there are Ansible-Vault encrypted overlays (`values/*.vault.yaml`).
 
 - **K3s** with nvidia GPU taint (`nvidia.com/gpu: present`) — all charts include the required toleration
 - **Helm 3.x**
-- DNS entries for `*.kscsc.local` pointing to `192.168.95.50` on your client machines (or use the cluster's CoreDNS for in-cluster resolution)
+- DNS entries for `*.example.internal` pointing to `192.0.2.50` on your client machines (or use the cluster's CoreDNS for in-cluster resolution)
 
 ### Installation Order
 
 The PKI stack should be deployed first, then the application charts:
 
 ```bash
-# 1. CoreDNS custom config (in-cluster DNS for *.kscsc.local)
+# 1. CoreDNS custom config (in-cluster DNS for *.example.internal)
 helm install coredns-custom ./coreDNS -n kube-system
 
 # 2. step-ca (Certificate Authority)
@@ -121,11 +121,11 @@ For services **outside** the cluster (e.g., Proxmox, NAS):
 
 ```bash
 # Bootstrap step CLI (one-time)
-step ca bootstrap --ca-url https://ca.kscsc.local \
+step ca bootstrap --ca-url https://ca.example.internal \
   --fingerprint <ROOT_CA_FINGERPRINT>
 
 # Issue a certificate (max 2160h / 90 days with default provisioner limits)
-step ca certificate "proxmox.kscsc.local" proxmox.crt proxmox.key \
+step ca certificate "proxmox.example.internal" proxmox.crt proxmox.key \
   --provisioner "<PROVISIONER_NAME>" \
   --provisioner-password-file <(echo -n '<PROVISIONER_PASSWORD>') \
   --not-after 2160h

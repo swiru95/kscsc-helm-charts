@@ -72,7 +72,7 @@ config:
     maxArticlesPerFeed: 20
 
 # -- LLM backend -------------------------------------------------------------
-# Backend is llama-server (llama.cpp) at llama.kscsc.local:8443 over HTTPS. Both the main
+# Backend is llama-server (llama.cpp) at llama.example.internal:8443 over HTTPS. Both the main
 # news-bot pipeline and the linkedin-feeder CronJob use the same OpenAI-compatible
 # endpoint (/v1/chat/completions) with an Authorization header for authentication.
 ollama:
@@ -90,7 +90,7 @@ ollama:
   # verify, summarize, the LinkedIn post) keep the main model above.
   # Empty = run every stage on `model`.
   fastModel: "Coder"
-  apiUrl: "https://llama.kscsc.local:8443/v1/chat/completions"
+  apiUrl: "https://llama.example.internal:8443/v1/chat/completions"
   # Raw llama-server API key (no "Bearer " prefix). Both entry points read it from
   # the OLLAMA_API_KEY env var and add the scheme themselves. Prefer this over
   # authHeader below: this value only reaches the pods via the Secret, whereas
@@ -151,7 +151,7 @@ googleAI:
 # any failure publishes the post as text.
 comfyUI:
   enabled: false
-  url: ""                  # e.g. https://llama.kscsc.local:8188
+  url: ""                  # e.g. https://llama.example.internal:8188
   # Secret key holding an optional bearer key; empty = client certificate only.
   apiKeySecretKey: ""
   # Empty values fall back to the image's defaults (z_image_turbo_bf16, 9 steps).

@@ -21,4 +21,4 @@ ingest:
 
 gateway:
   enabled: true
-  hostname: scannvnc.kscsc.local
+  hostname: scannvnc.example.internal

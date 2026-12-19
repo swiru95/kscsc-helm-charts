@@ -71,7 +71,7 @@ helm upgrade --install falco-gw "$CHARTS/falco" -n falco \
   -f "$V/falco__falco-gw.yaml"
 ```
 
-Then browse to <https://falco.kscsc.local>.
+Then browse to <https://falco.example.internal>.
 
 **Why this order:**
 - The namespace label must exist **before** any pod (for autocert injection).
@@ -89,9 +89,9 @@ Then browse to <https://falco.kscsc.local>.
 
 Both are already committed, but they are easy to forget when adding the next host:
 
-- **DNS** — `falco.kscsc.local` must be in `coreDNS/values.yaml` under
+- **DNS** — `falco.example.internal` must be in `coreDNS/values.yaml` under
   `hosts.envoy`, or the name will not resolve to the gateway.
-- **TLS SAN** — `falco.kscsc.local` must be in `certificate.dnsNames` in
+- **TLS SAN** — `falco.example.internal` must be in `certificate.dnsNames` in
   `envoy-gateway-system__envoy-resources.yaml`. The gateway serves one
   cert for all hosts; a name missing from the SAN list still routes, but every
   browser throws a certificate warning.
@@ -165,7 +165,7 @@ registration:
 1. **Authentication**: add the **Mobile and desktop applications** platform (this
    is what makes Entra treat it as a public client, so PKCE works without a
    secret) with redirect URI
-   `https://falco.kscsc.local/api/v1/auth/oidc/callback`. Do not add a Web
+   `https://falco.example.internal/api/v1/auth/oidc/callback`. Do not add a Web
    platform.
 2. **Certificates & secrets**: create none.
 3. **App roles**: define `Falco.Viewer` (allowed member type: users/groups).

@@ -4,7 +4,7 @@
 # comes from the local splunk chart — see README.md for the install order.
 #
 # The upstream chart only knows how to emit an Ingress, and this cluster has no
-# Ingress controller: Envoy Gateway terminates TLS at 192.168.95.51 and routes
+# Ingress controller: Envoy Gateway terminates TLS at 192.0.2.51 and routes
 # by Gateway API HTTPRoute. So upstream's webui.ingress stays disabled and the
 # route lives here instead, matching how openvas and step-ca are wired.
 
@@ -13,7 +13,7 @@ gateway:
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: splunk.kscsc.local
+  hostname: splunk.example.internal
 
   # Service published by the splunk chart.
   serviceName: splunk-web

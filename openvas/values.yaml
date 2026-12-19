@@ -59,7 +59,7 @@ gateway:
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: openvas.kscsc.local
+  hostname: openvas.example.internal
   serviceName: openvas-openvas
   servicePort: 8080
   httpDirect: false

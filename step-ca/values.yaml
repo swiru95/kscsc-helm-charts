@@ -43,7 +43,7 @@ inject:
         key: /home/step/secrets/intermediate_ca_key
         address: 0.0.0.0:9000
         dnsNames:
-          - ca.kscsc.local
+          - ca.example.internal
           - step-ca-step-certificates.step-ca.svc.cluster.local
           - 127.0.0.1
         logger:
@@ -92,7 +92,7 @@ inject:
 
       # -- defaults.json: step CLI default configuration
       defaults.json:
-        ca-url: https://ca.kscsc.local
+        ca-url: https://ca.example.internal
         ca-config: /home/step/config/ca.json
         fingerprint: "REPLACE_WITH_ROOT_CA_FINGERPRINT"
         root: /home/step/certs/root_ca.crt
@@ -167,7 +167,7 @@ inject:
 ca:
   name: "KSCSC Certificate Authority"
   address: ":9000"
-  dns: "ca.kscsc.local,step-ca-step-certificates.step-ca.svc.cluster.local,127.0.0.1"
+  dns: "ca.example.internal,step-ca-step-certificates.step-ca.svc.cluster.local,127.0.0.1"
   provisioner:
     name: admin
   db:
@@ -203,7 +203,7 @@ gateway:
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: ca.kscsc.local
+  hostname: ca.example.internal
   serviceName: step-ca-step-certificates
   servicePort: 443
   httpDirect: false

@@ -110,7 +110,7 @@ bloodhound:
     targetPort: 8080
   ingress:
     enabled: true
-    host: bloodhound.kscsc.local
+    host: bloodhound.example.internal
     path: /
   tls:
     enabled: true

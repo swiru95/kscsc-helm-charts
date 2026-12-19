@@ -11,7 +11,7 @@ With only the root present it has to be the trust anchor and verification
 fails - which is why this chart shipped alongside ollama.tlsVerify: false.
 Adding the intermediate makes *it* the anchor; it does carry keyUsage, the
 root is never examined, and strict verification passes without being
-weakened. Measured against llama.kscsc.local on 2026-09-17.
+weakened. Measured against llama.example.internal on 2026-09-17.
 */}}
 {{- $pem := .Values.trustedCA.pem }}
 {{- $inter := "" }}

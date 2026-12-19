@@ -69,17 +69,17 @@ ingest:
   # (read-only) tracking store, viewable at /report.
   generateReport: true
 
-# --- Local LLM (llama.kscsc.local) for the daily report --------------------
+# --- Local LLM (llama.example.internal) for the daily report --------------------
 # In-cluster this is reachable over plain HTTP on port 80 (no mTLS needed for
 # the report path). The API key is metadata-analysis scoped.
 llm:
-  baseUrl: https://llama.kscsc.local:8443/v1
+  baseUrl: https://llama.example.internal:8443/v1
   model: Thinker
   apiKey: ""                  # set via values overlay; stored in the Secret
   existingSecret: ""          # or reference a Secret holding LLAMA_API_KEY
 
 # --- Envoy Gateway routing -------------------------------------------------
-# scannvnc.kscsc.local must be present BOTH in the coreDNS hosts.envoy list and
+# scannvnc.example.internal must be present BOTH in the coreDNS hosts.envoy list and
 # in the envoy chart's certificate.dnsNames, or DNS/TLS will not match. See the
 # chart README for the two one-line upgrades.
 gateway:
@@ -88,7 +88,7 @@ gateway:
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: scannvnc.kscsc.local
+  hostname: scannvnc.example.internal
   serviceName: ""             # blank = this release's Service
   httpDirect: false           # serve HTTPS only, 301 plain HTTP up to it
   timeout: 60s
