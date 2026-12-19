@@ -9,9 +9,9 @@ certgen:
       operator: Exists
 certificate:
   dnsNames:
-  - ollama.kscsc.local
-  - openui.kscsc.local
-  - ca.kscsc.local
+  - ollama.example.internal
+  - openui.example.internal
+  - ca.example.internal
   enabled: true
   issuerRef:
     kind: ClusterIssuer
@@ -77,6 +77,6 @@ gatewayClass:
 httproute:
   name: envoy-httproute
 service:
-  loadBalancerIP: 192.168.95.51
+  loadBalancerIP: 192.0.2.51
 tcproute:
   name: envoy-tcproute

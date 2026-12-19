@@ -6,7 +6,7 @@ This chart deliberately holds ONLY the HTTPRoutes. BloodHound itself comes from 
 `bloodhound` chart — see README.md for the install order.
 
 The upstream chart only knows how to emit an Ingress, and this cluster has no Ingress controller:
-Envoy Gateway terminates TLS at 192.168.95.51 and routes by Gateway API HTTPRoute. So upstream's
+Envoy Gateway terminates TLS at 192.0.2.51 and routes by Gateway API HTTPRoute. So upstream's
 `bloodhound.ingress` stays disabled and the route lives here instead, matching how openvas and
 step-ca are wired.
 

@@ -13,19 +13,19 @@ This chart lives in the infrastructure repository. The application source stays 
                                    ┌──────────────────────────────────────────────┐
                                    │              k3s cluster                     │
   Browser                          │              namespace: myfinance            │
-  https://myfinance.kscsc.local    │                                              │
+  https://myfinance.example.internal    │                                              │
         │                          │   ┌──────────────────────────────────────┐   │
         │                          │   │  Deployment: frontend                │   │
         ▼                  path /  │   │  Next.js 14 standalone :3000         │   │
   ┌───────────────┐───────────────►│   └──────────────────────────────────────┘   │
   │ Envoy Gateway │                │                                              │
-  │ 192.168.95.51 │   path /api    │   ┌──────────────────────────────────────┐   │
+  │ 192.0.2.51 │   path /api    │   ┌──────────────────────────────────────┐   │
   │  :80 → :443   │───────────────►│   │  Deployment: backend  (Recreate)     │   │
   └───────┬───────┘                │   │  FastAPI / uvicorn :8000             │   │
           │                        │   │  /api/health  ◄── probes             │   │
      envoy-gateway-tls             │   └──────────────┬───────────────────────┘   │
      (step-ca via cert-manager)    │                  │ SQLite                    │
-     SAN: myfinance.kscsc.local    │                  ▼                           │
+     SAN: myfinance.example.internal    │                  ▼                           │
                                    │   ┌──────────────────────────────────────┐   │
                                    │   │  PVC: myfinance-myfinance-data (2Gi) │   │
                                    │   │  /app/data/myfinance.db              │   │
@@ -51,10 +51,10 @@ of any Service-name coupling.
 
 - Both images in GHCR (built by CI, see below) and, unless the packages are public, a
   `ghcr-pull-secret` in the namespace.
-- `myfinance.kscsc.local` in the `envoy-gateway-tls` Certificate's `dnsNames`
+- `myfinance.example.internal` in the `envoy-gateway-tls` Certificate's `dnsNames`
   (`envoy/values.yaml`) — otherwise the gateway serves a cert that does not match.
-- `myfinance.kscsc.local` in `coreDNS/values.yaml` under `hosts.envoy`, and in
-  `/etc/hosts` on any client outside the cluster, pointing at `192.168.95.51`.
+- `myfinance.example.internal` in `coreDNS/values.yaml` under `hosts.envoy`, and in
+  `/etc/hosts` on any client outside the cluster, pointing at `192.0.2.51`.
 
 ## Images
 
@@ -123,12 +123,12 @@ helm upgrade --install coredns-custom ./coreDNS -n kube-system
 | `backend.image.repository` / `.tag` | `ghcr.io/swiru95/myfinance-backend` / `0.1.0` | Backend image |
 | `frontend.image.repository` / `.tag` | `ghcr.io/swiru95/myfinance-frontend` / `0.1.0` | Frontend image |
 | `imagePullSecrets` | `[{name: ghcr-pull-secret}]` | Pull secret for the private GHCR packages |
-| `cors.origins` | `[https://myfinance.kscsc.local]` | `MYFINANCE_CORS_ORIGINS` on the backend |
+| `cors.origins` | `[https://myfinance.example.internal]` | `MYFINANCE_CORS_ORIGINS` on the backend |
 | `auth.enabled` | `true` | Entra ID SSO. `false` leaves every API endpoint open |
 | `auth.tenantId` / `.clientId` | *(empty)* | Public client identifiers. Required when `auth.enabled`; the chart refuses to render without them |
 | `auth.apiScope` | `access_as_user` | Scope exposed on `api://<clientId>` and requested by the SPA |
 | `auth.requiredRole` | `MyFinance.User` | App role the caller must hold. Empty admits anyone in the tenant |
-| `gateway.hostname` | `myfinance.kscsc.local` | HTTPRoute hostname |
+| `gateway.hostname` | `myfinance.example.internal` | HTTPRoute hostname |
 | `gateway.apiPathPrefix` | `/api` | Prefix routed to the backend; must match `BASE` in `frontend/src/lib/api.ts` |
 | `gateway.httpDirect` | `false` | `false` redirects :80 → :443; `true` serves plaintext |
 | `gateway.timeout` | `60s` | Request and backend-request timeout |

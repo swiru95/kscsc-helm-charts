@@ -160,15 +160,15 @@ https://step-ca-step-certificates.step-ca.svc.cluster.local
 
 ### From outside the cluster
 
-With the Ingress enabled, configure DNS for `ca.kscsc.local` to point to your ingress controller, then:
+With the Ingress enabled, configure DNS for `ca.example.internal` to point to your ingress controller, then:
 
 ```bash
 # Bootstrap the step CLI to trust the CA
-step ca bootstrap --ca-url https://ca.kscsc.local \
+step ca bootstrap --ca-url https://ca.example.internal \
   --fingerprint <ROOT_CA_FINGERPRINT>
 
 # Verify
-step ca health --ca-url https://ca.kscsc.local
+step ca health --ca-url https://ca.example.internal
 ```
 
 ## Requesting Certificates
@@ -179,23 +179,23 @@ The ACME provisioner is enabled, allowing tools like `certbot`, `step`, or cert-
 
 ```bash
 # Request a certificate using step CLI + ACME
-step ca certificate myserver.kscsc.local server.crt server.key \
+step ca certificate myserver.example.internal server.crt server.key \
   --provisioner acme \
-  --ca-url https://ca.kscsc.local \
+  --ca-url https://ca.example.internal \
   --root root_ca.crt
 
 # Or using certbot (standalone mode)
 certbot certonly --standalone \
-  --server https://ca.kscsc.local/acme/acme/directory \
-  -d myserver.kscsc.local
+  --server https://ca.example.internal/acme/acme/directory \
+  -d myserver.example.internal
 ```
 
 ### Via step CLI (manual / JWK provisioner)
 
 ```bash
-step ca certificate myserver.kscsc.local server.crt server.key \
+step ca certificate myserver.example.internal server.crt server.key \
   --provisioner admin \
-  --ca-url https://ca.kscsc.local \
+  --ca-url https://ca.example.internal \
   --root root_ca.crt
 ```
 
@@ -230,14 +230,14 @@ Import-Certificate -FilePath root_ca.crt -CertStoreLocation Cert:\LocalMachine\R
 
 | Parameter | Description | Default |
 |---|---|---|
-| `inject.config.files.ca.json.dnsNames` | DNS SANs for the CA certificate | `ca.kscsc.local, ...svc.cluster.local, 127.0.0.1` |
+| `inject.config.files.ca.json.dnsNames` | DNS SANs for the CA certificate | `ca.example.internal, ...svc.cluster.local, 127.0.0.1` |
 | `inject.config.files.ca.json.authority.claims.maxTLSCertDuration` | Max certificate lifetime | `2160h` (90 days) |
 | `inject.config.files.ca.json.authority.claims.defaultTLSCertDuration` | Default certificate lifetime | `720h` (30 days) |
 | `ca.db.size` | Database PVC size | `10Gi` |
 | `service.type` | Kubernetes service type | `ClusterIP` |
 | `service.port` | External service port | `443` |
 | `ingress.enabled` | Enable ingress | `true` |
-| `ingress.hosts[0].host` | Ingress hostname | `ca.kscsc.local` |
+| `ingress.hosts[0].host` | Ingress hostname | `ca.example.internal` |
 
 For the full list of parameters, see the [upstream chart documentation](https://artifacthub.io/packages/helm/smallstep/step-certificates).
 
@@ -272,7 +272,7 @@ step certificate inspect --short intermediate_ca.crt
 step certificate verify intermediate_ca.crt --roots root_ca.crt
 
 # Test CA connectivity
-curl -sk https://ca.kscsc.local/health
+curl -sk https://ca.example.internal/health
 ```
 
 ### Common issues

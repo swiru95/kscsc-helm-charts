@@ -45,14 +45,14 @@ imagePullSecrets: []
 # it at runtime does nothing. See gateway.apiPathPrefix below.
 cors:
   origins:
-    - https://myfinance.kscsc.local
+    - https://myfinance.example.internal
 
 gateway:
   name: envoy-gateway
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: myfinance.kscsc.local
+  hostname: myfinance.example.internal
   # Blank means "this release's frontend Service"; override only to route the
   # hostname somewhere else.
   serviceName: ""
@@ -77,7 +77,7 @@ pvc:
 
 # --- Wallet assessment (llama-server on gx10) ------------------------------
 # The Report page asks a local model to write an assessment of the portfolio.
-# Nothing leaves the lab: llama.kscsc.local is the GPU box, resolved by the
+# Nothing leaves the lab: llama.example.internal is the GPU box, resolved by the
 # static CoreDNS entry in the coreDNS chart.
 #
 # Leave apiKey empty and the feature stays switched off - the backend reports
@@ -129,7 +129,7 @@ crypto:
 
 llm:
   enabled: true
-  baseUrl: https://llama.kscsc.local:8443
+  baseUrl: https://llama.example.internal:8443
   # Writes the assessment. Reasoning model; the router loads one model at a
   # time, so the first request after a switch waits on ~76 GB being paged in.
   model: Thinker

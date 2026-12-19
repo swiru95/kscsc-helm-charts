@@ -20,14 +20,14 @@ ca:
     persistent: true
     size: 10Gi
     storageClass: ''
-  dns: ca.kscsc.local,step-ca-step-certificates.step-ca.svc.cluster.local,127.0.0.1
+  dns: ca.example.internal,step-ca-step-certificates.step-ca.svc.cluster.local,127.0.0.1
   name: KSCSC Certificate Authority
   provisioner:
     name: admin
   ssh:
     enabled: false
 gateway:
-  hostname: ca.kscsc.local
+  hostname: ca.example.internal
   httpDirect: false
   httpListenerName: http
   httpsListenerName: https
@@ -91,7 +91,7 @@ inject:
           dataSource: /home/step/db
           type: badger
         dnsNames:
-        - ca.kscsc.local
+        - ca.example.internal
         - step-ca-step-certificates.step-ca.svc.cluster.local
         - 127.0.0.1
         federateRoots: []
@@ -109,7 +109,7 @@ inject:
           renegotiation: false
       defaults.json:
         ca-config: /home/step/config/ca.json
-        ca-url: https://ca.kscsc.local
+        ca-url: https://ca.example.internal
         fingerprint: REPLACE_WITH_ROOT_CA_FINGERPRINT
         root: /home/step/certs/root_ca.crt
     templates:

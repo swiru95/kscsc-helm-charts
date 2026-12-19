@@ -16,7 +16,7 @@ HEC 8088).
 
 The split exists because the upstream chart can only emit an `Ingress`, and this
 cluster has no Ingress controller — Envoy Gateway terminates TLS at
-`192.168.95.51` and routes by Gateway API. The same split is used by `step-ca`
+`192.0.2.51` and routes by Gateway API. The same split is used by `step-ca`
 and `openvas`.
 
 ## Installation
@@ -31,15 +31,15 @@ helm upgrade --install splunk-gw "$CHARTS/splunk-gw" -n splunk \
   -f "$V/splunk__splunk-gw.yaml"
 ```
 
-Then browse to <https://splunk.kscsc.local>.
+Then browse to <https://splunk.example.internal>.
 
 ## Prerequisites outside this chart
 
 Both are already committed, but they are easy to forget when adding the next host:
 
-- **DNS** — `splunk.kscsc.local` must be in `coreDNS/values.yaml` under
+- **DNS** — `splunk.example.internal` must be in `coreDNS/values.yaml` under
   `hosts.envoy`, or the name will not resolve to the gateway.
-- **TLS SAN** — `splunk.kscsc.local` must be in `certificate.dnsNames` in
+- **TLS SAN** — `splunk.example.internal` must be in `certificate.dnsNames` in
   `envoy-gateway-system__envoy-resources.yaml`. The gateway serves one
   cert for all hosts; a name missing from the SAN list still routes, but every
   browser throws a certificate warning.
@@ -48,7 +48,7 @@ Both are already committed, but they are easy to forget when adding the next hos
 
 The web UI is guarded by **basic auth** — the credentials are the Splunk admin
 password set via `splunk.password` or `splunk.existingSecret` in the values file.
-Browse to <https://splunk.kscsc.local> and log in with `admin:<password>`.
+Browse to <https://splunk.example.internal> and log in with `admin:<password>`.
 
 ## Ports
 
@@ -80,7 +80,7 @@ Send a test event to the HEC port and search for it:
 curl -k -u admin:<password> \
   -H "Authorization: Splunk <token>" \
   -d '"Hello from Helm"' \
-  https://splunk.kscsc.local:8088/services/collector
+  https://splunk.example.internal:8088/services/collector
 ```
 
 Or trigger a Falco event and watch it land in Splunk (see Falco configuration below).

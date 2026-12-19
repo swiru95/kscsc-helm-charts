@@ -2,15 +2,15 @@ config:
   clientID: ""
   clientSecret: ""
   cookieSecret: ""  
-  redirect_url: "https://auth.kscsc.local/oauth2/callback"
+  redirect_url: "https://auth.example.internal/oauth2/callback"
   configFile: |
     provider="entra-id"
     oidc_issuer_url=""
     scope="openid email profile"
     allowed_groups=[""]
-    email_domains=["kscsc.online"]    
-    cookie_domains=[".kscsc.local"]
-    whitelist_domains=["*.kscsc.local"]
+    email_domains=["example.com"]    
+    cookie_domains=[".example.internal"]
+    whitelist_domains=["*.example.internal"]
     cookie_expire="2h"
   upstreams:
     - "static://200"
@@ -18,7 +18,7 @@ ingress:
   enabled: false
   path: /
   hosts:
-    - auth.kscsc.local
+    - auth.example.internal
   tls: []
   proxy_prefix: "/oauth2"
   cookieSecure: false

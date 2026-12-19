@@ -13,7 +13,7 @@ To issue a certificate, create a Certificate resource:
       name: {{ .Values.clusterIssuer.name }}
       kind: ClusterIssuer
     dnsNames:
-      - myhost.kscsc.local
+      - myhost.example.internal
 
 Or annotate an Ingress:
 

@@ -63,9 +63,9 @@ tcproute:
   name: envoy-tcproute
 
 # Static IP assigned by MetalLB to the Envoy Gateway LoadBalancer service.
-# Must fall inside the MetalLB pool 'first-pool' (192.168.95.50-192.168.95.60).
+# Must fall inside the MetalLB pool 'first-pool' (192.0.2.50-192.0.2.60).
 service:
-  loadBalancerIP: "192.168.95.51"
+  loadBalancerIP: "192.0.2.51"
   # Local keeps the client source IP; MetalLB then announces the VIP from a node with a ready proxy pod.
   externalTrafficPolicy: Local
 
@@ -170,7 +170,7 @@ coraza:
   # disabled. The template rejects anything else.
   perAuthority:
     # Read-mostly UI, lowest blast radius - the first host taken to blocking.
-    falco.kscsc.local: block
+    falco.example.internal: block
 
     # API plus frontend. Blocking, but this is the one to watch first if
     # legitimate requests start returning 403.
@@ -178,7 +178,7 @@ coraza:
     # allowed methods (GET HEAD POST OPTIONS), so rule 911100 403-ed every
     # PUT/DELETE the app sends. Go back to blocking with the REST verbs
     # admitted, not to plain `block`.
-    myfinance.kscsc.local: detect
+    myfinance.example.internal: detect
 
     # Open WebUI. Chat traffic CANNOT be blocked: users legitimately paste
     # code, shell commands and markup into prompts, and CRS matches exactly
@@ -187,18 +187,18 @@ coraza:
     # a PHP question scored 15, all against an inbound threshold of 5. Those
     # are not tunable away with a few exclusions; they are inherent to an LLM
     # chat UI. So the API surface is detect-only and the rest blocks.
-    openui.kscsc.local: block-except-exempt-paths
+    openui.example.internal: block-except-exempt-paths
 
     # BloodHound ingests multi-MB JSON graph uploads, and @recommended-conf
     # sets SecRequestBodyLimit to 128 KiB with SecRequestBodyLimitAction
     # Reject. Blocking here would drop those uploads outright, so it stays in
     # detect mode until that limit is raised for this host.
-    bloodhound.kscsc.local: detect
+    bloodhound.example.internal: detect
 
     # step-ca issues every certificate in the cluster over ACME, including this
     # gateway's own TLS. A false positive on a JWS POST would break renewal
     # cluster-wide, so keep it out of scope entirely.
-    ca.kscsc.local: disabled
+    ca.example.internal: disabled
 
 # cert-manager Certificate — issued by step-ca, stored in this namespace for Gateway TLS
 certificate:
@@ -209,9 +209,9 @@ certificate:
     name: kscsc-ca-issuer
     kind: ClusterIssuer
   dnsNames:
-    - ollama.kscsc.local
-    - openui.kscsc.local
-    - ca.kscsc.local
-    - splunk.kscsc.local
-    - myfinance.kscsc.local
+    - ollama.example.internal
+    - openui.example.internal
+    - ca.example.internal
+    - splunk.example.internal
+    - myfinance.example.internal
     # Add a hostname here for every new HTTPRoute you add

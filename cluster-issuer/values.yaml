@@ -10,7 +10,7 @@ clusterIssuer:
   # -- ACME server URL (step-ca's ACME endpoint)
   server: https://step-ca-step-certificates.step-ca.svc.cluster.local/acme/acme/directory
   # -- Email for ACME registration
-  email: contact@kscsc.online
+  email: contact@example.com
   # -- Skip TLS verification for the ACME server (step-ca uses a self-signed serving cert)
   skipTLSVerify: true
   solver:

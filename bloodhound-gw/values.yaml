@@ -8,7 +8,7 @@ gateway:
   namespace: envoy-gateway-system
   httpsListenerName: https
   httpListenerName: http
-  hostname: bloodhound.kscsc.local
+  hostname: bloodhound.example.internal
 
   # Service published by the bloodhound chart.
   serviceName: bloodhound-service

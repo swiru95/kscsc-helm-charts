@@ -1,7 +1,7 @@
 # 🛡️ OpenVAS / Greenbone Community Edition
 
 Greenbone Community Edition (feed release **24.10**) as a single Helm release, for scanning
-the `192.168.95.0/24` lab network. TLS is terminated by Envoy Gateway with a step-ca
+the `192.0.2.0/24` lab network. TLS is terminated by Envoy Gateway with a step-ca
 certificate, like every other chart here.
 
 ```bash
@@ -65,7 +65,7 @@ server { listen {{nginx_http_port}}; return 301 https://$host:{{nginx_https_port
 
 with `NGINX_ENABLE_HTTP_REDIRECT` defaulting to `true` and `NGINX_ENABLE_HTTP` to `false`.
 Since Envoy terminates TLS and forwards plaintext, the default config answers every request
-with `301 → https://openvas.kscsc.local:443`, which is Envoy again — an infinite loop. The
+with `301 → https://openvas.example.internal:443`, which is Envoy again — an infinite loop. The
 chart sets `NGINX_ENABLE_HTTP=true` and `NGINX_ENABLE_HTTP_REDIRECT=false`.
 
 ### 3. nginx and gsad both want port 9392
@@ -122,7 +122,7 @@ enforce PVC sizes anyway, so extra claims cost nothing.
 ## 🌐 Scanning the LAN
 
 The pod sits on the cluster network. k3s/flannel masquerades everything leaving the pod CIDR,
-so scan traffic reaches `192.168.95.0/24` SNAT'd to the node's address.
+so scan traffic reaches `192.0.2.0/24` SNAT'd to the node's address.
 
 | | |
 | :--- | :--- |
@@ -191,7 +191,7 @@ holds your whole network's vulnerability inventory, it's still worth having.
 
 Prerequisites:
 
-1. An Entra ID app registration with redirect URI `https://openvas.kscsc.local/oauth2/callback`
+1. An Entra ID app registration with redirect URI `https://openvas.example.internal/oauth2/callback`
 2. The client secret in this namespace:
    ```bash
    kubectl -n openvas create secret generic openvas-oidc \

@@ -41,7 +41,7 @@ data:
     # Restrict the LAN from enumerating the internal Kubernetes zones. The rule
     # is scoped to the zones on the first line so it only affects those: the
     # external `forward .`, ordinary reverse lookups and the separate
-    # kscsc.local server block stay open to the LAN. Rules match first-wins,
+    # example.internal server block stay open to the LAN. Rules match first-wins,
     # so the allowed sources (pods + node IPs) keep working even though they
     # sit inside the blocked LAN subnet.
     acl {{ join " " .Values.lanService.acl.zones }} {

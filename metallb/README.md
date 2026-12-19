@@ -22,10 +22,10 @@ helm upgrade --install metallb-config ./metallb \
 
 ## L2 address pool
 
-`192.168.95.50–192.168.95.60` is the current allocation:
+`192.0.2.50–192.0.2.60` is the current allocation:
 
 | IP | Service |
 |---|---|
-| 192.168.95.50 | nginx ingress (`ingress-nginx`) |
-| 192.168.95.51 | Envoy Gateway (`envoy-gateway-system`) |
-| 192.168.95.53 | CoreDNS LAN DNS (`kube-system/coredns-custom-lan`) |
+| 192.0.2.50 | nginx ingress (`ingress-nginx`) |
+| 192.0.2.51 | Envoy Gateway (`envoy-gateway-system`) |
+| 192.0.2.53 | CoreDNS LAN DNS (`kube-system/coredns-custom-lan`) |

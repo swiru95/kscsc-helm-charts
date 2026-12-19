@@ -5,13 +5,13 @@
 # ---------------------------------------------------------------------------
 # DNS zone served by the custom server block
 # ---------------------------------------------------------------------------
-zone: kscsc.local
+zone: example.internal
 
 # -- MetalLB address of the Envoy Gateway LoadBalancer service.
 # Must be the LoadBalancer IP (see envoy/values.yaml service.loadBalancerIP), not the
 # ClusterIP: the ClusterIP is reassigned whenever the Service is recreated, which silently
 # breaks resolution after a rebuild.
-envoyIP: "192.168.95.51"
+envoyIP: "192.0.2.51"
 
 # -- Negative-cache TTL (seconds) for names not listed below: how long a client
 # remembers "does not exist" after a lookup of a name that is added later.
@@ -20,31 +20,31 @@ negativeTTL: 60
 # -- Host entries served from the zone
 hosts:
   envoy:
-    - openui.kscsc.local
-    - ca.kscsc.local
-    - splunk.kscsc.local
-    - bloodhound.kscsc.local
-    - auth.kscsc.local
-    - openvas.kscsc.local
-    - falco.kscsc.local
-    - myfinance.kscsc.local
-    - scannvnc.kscsc.local
+    - openui.example.internal
+    - ca.example.internal
+    - splunk.example.internal
+    - bloodhound.example.internal
+    - auth.example.internal
+    - openvas.example.internal
+    - falco.example.internal
+    - myfinance.example.internal
+    - scannvnc.example.internal
   # -- Entries pinned to an explicit IP (hosts outside the cluster)
   static:
-    - ip: 192.168.95.201
-      name: llama.kscsc.local
+    - ip: 192.0.2.201
+      name: llama.example.internal
     # Needed so step-ca can resolve the ACME http-01 challenge target when
     # Proxmox orders certificates from the in-cluster CA.
-    - ip: 192.168.95.200
-      name: proxmox.kscsc.local
-    - ip: 192.168.95.201
-      name: gx10.kscsc.local
-    - ip: 192.168.95.201
-      name: comfyui.kscsc.local
-    - ip: 192.168.95.10
-      name: k8s.kscsc.local
-    - ip: 192.168.95.21
-      name: kali.kscsc.local
+    - ip: 192.0.2.200
+      name: proxmox.example.internal
+    - ip: 192.0.2.201
+      name: gx10.example.internal
+    - ip: 192.0.2.201
+      name: comfyui.example.internal
+    - ip: 192.0.2.10
+      name: k8s.example.internal
+    - ip: 192.0.2.21
+      name: kali.example.internal
 
 # ---------------------------------------------------------------------------
 # CoreDNS Deployment patch (GPU toleration + node placement)
@@ -73,21 +73,21 @@ patch:
 # ---------------------------------------------------------------------------
 # LAN exposure of CoreDNS
 # ---------------------------------------------------------------------------
-# Point LAN clients (or a conditional forwarder for kscsc.local on the router)
+# Point LAN clients (or a conditional forwarder for example.internal on the router)
 # at this IP. It also recurses for the LAN via the nodes' upstream resolvers;
 # the acl below keeps the Kubernetes zones hidden from LAN clients.
 lanService:
   enabled: true
-  # Must fall inside the MetalLB pool 'first-pool' (192.168.95.50-192.168.95.60).
-  loadBalancerIP: "192.168.95.53"
+  # Must fall inside the MetalLB pool 'first-pool' (192.0.2.50-192.0.2.60).
+  loadBalancerIP: "192.0.2.53"
   externalTrafficPolicy: Local
   # Access control for the LAN path. When CoreDNS is reachable from the LAN,
   # LAN clients would otherwise be able to query cluster.local and enumerate
   # internal service names (the returned cluster IPs are unreachable from the
   # LAN, but the names are exposed). This adds a zone-scoped `acl` rule, via a
   # *.override file, that blocks the whole LAN subnet from the internal zones
-  # while leaving the external `forward .` and the separate kscsc.local block
-  # fully open, so LAN clients can still resolve kscsc.local and outside names.
+  # while leaving the external `forward .` and the separate example.internal block
+  # fully open, so LAN clients can still resolve example.internal and outside names.
   #
   # `allowed` MUST list the node IPs as well as the pod CIDR: nodes and LAN
   # clients share the LAN subnet, and host processes on the nodes resolve
@@ -103,10 +103,10 @@ lanService:
       - 42.10.in-addr.arpa
       - 43.10.in-addr.arpa
     # The LAN subnet to block from the zones above.
-    blockedSubnet: "192.168.95.0/24"
+    blockedSubnet: "192.0.2.0/24"
     # Source networks still allowed to query the zones above.
     allowed:
       - "10.42.0.0/16"      # pod CIDR
-      - "192.168.95.10"     # k3subuntumaster
-      - "192.168.95.11"     # k3subuntunodecpu
-      - "192.168.95.12"     # k3subuntunodegpu
+      - "192.0.2.10"     # k3subuntumaster
+      - "192.0.2.11"     # k3subuntunodecpu
+      - "192.0.2.12"     # k3subuntunodegpu

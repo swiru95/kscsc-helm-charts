@@ -4,7 +4,7 @@
 affinity: {}
 extraEnv:
 - name: WEBUI_URL
-  value: https://openui.kscsc.local
+  value: https://openui.example.internal
 - name: ENABLE_LOGIN_FORM
   value: 'false'
 - name: ENABLE_SIGNUP
@@ -16,7 +16,7 @@ extraEnv:
 - name: OAUTH_ADMIN_ROLES
   value: Admin
 gateway:
-  hostname: openui.kscsc.local
+  hostname: openui.example.internal
   httpDirect: false
   httpListenerName: http
   httpsListenerName: https
@@ -45,7 +45,7 @@ oidc:
   clientSecret: ''
   enabled: true
   issuer: https://login.microsoftonline.com/<AZURE_TENANT_ID>/v2.0/.well-known/openid-configuration
-  redirectURI: https://openui.kscsc.local/oauth/oidc/callback
+  redirectURI: https://openui.example.internal/oauth/oidc/callback
   scopes:
   - openid
   - profile
@@ -57,7 +57,7 @@ openai:
   apiKey: ''
   apiKeyKey: ''
   apiKeySecretName: ''
-  baseUrl: https://llama.kscsc.local:8443/v1
+  baseUrl: https://llama.example.internal:8443/v1
   enabled: true
 persistentConfig: false
 pvc:

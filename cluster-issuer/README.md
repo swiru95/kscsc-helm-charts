@@ -29,7 +29,7 @@ The defaults point to the in-cluster step-ca service. Adjust if your step-ca rel
 | Field | Description | Default |
 |---|---|---|
 | `clusterIssuer.server` | step-ca ACME endpoint URL | `https://step-ca-step-certificates.step-ca.svc.cluster.local/acme/acme/directory` |
-| `clusterIssuer.email` | ACME registration email | `contact@kscsc.online` |
+| `clusterIssuer.email` | ACME registration email | `contact@example.com` |
 | `clusterIssuer.skipTLSVerify` | Skip TLS verification for step-ca | `true` |
 
 ### 3. Deploy
@@ -64,7 +64,7 @@ metadata:
 spec:
   tls:
     - hosts:
-        - myapp.kscsc.local
+        - myapp.example.internal
       secretName: myapp-tls
 ```
 
@@ -82,7 +82,7 @@ spec:
     name: kscsc-ca-issuer
     kind: ClusterIssuer
   dnsNames:
-    - proxmox.kscsc.local
+    - proxmox.example.internal
   duration: 2160h    # 90 days
   renewBefore: 360h  # renew 15 days before expiry
 ```
@@ -115,7 +115,7 @@ helm uninstall cluster-issuer -n cert-manager
 |---|---|---|
 | `clusterIssuer.name` | Name of the ClusterIssuer | `kscsc-ca-issuer` |
 | `clusterIssuer.server` | step-ca ACME directory URL | `https://step-ca-step-certificates.step-ca.svc.cluster.local/acme/acme/directory` |
-| `clusterIssuer.email` | ACME registration email | `contact@kscsc.online` |
+| `clusterIssuer.email` | ACME registration email | `contact@example.com` |
 | `clusterIssuer.skipTLSVerify` | Skip TLS verification for step-ca | `true` |
 | `ca.crt` | Root CA certificate for TLS verification (when `skipTLSVerify: false`) | — |
 | `cert-manager.*` | All cert-manager subchart values | See [cert-manager docs](https://artifacthub.io/packages/helm/cert-manager/cert-manager) |
