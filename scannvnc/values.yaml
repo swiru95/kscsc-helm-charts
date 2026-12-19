@@ -9,7 +9,7 @@
 # chart README), matching the `-local` tag convention used by myfinance.
 image:
   repository: ghcr.io/swiru95/scannvnc
-  tag: "0.1.7-local"
+  tag: "0.1.8-local"
   pullPolicy: IfNotPresent
 
 service:
