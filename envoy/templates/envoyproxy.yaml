@@ -3,13 +3,35 @@ kind: EnvoyProxy
 metadata:
   name: {{ .Values.gatewayClass.name }}-config
 spec:
+  logging:
+    level:
+      default: {{ .Values.logLevel | default "warn" }}
   provider:
     type: Kubernetes
     kubernetes:
       envoyDeployment:
+        replicas: {{ .Values.deployment.replicas | default 1 }}
         pod:
           tolerations:
             {{- toYaml .Values.deployment.pod.tolerations | nindent 12 }}
+          {{- if gt (int (.Values.deployment.replicas | default 1)) 1 }}
+          # HA: never put two proxy replicas on the same node.
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: envoy
+                      app.kubernetes.io/managed-by: envoy-gateway
+                      gateway.envoyproxy.io/owning-gateway-name: {{ .Values.gateway.name | default "envoy-gateway" }}
+          {{- end }}
+      {{- if gt (int (.Values.deployment.replicas | default 1)) 1 }}
+      envoyPDB:
+        minAvailable: 1
+      {{- end }}
       envoyService:
+        type: LoadBalancer
+        externalTrafficPolicy: {{ .Values.service.externalTrafficPolicy | default "Local" }}
         annotations:
           metallb.universe.tf/loadBalancerIPs: {{ .Values.service.loadBalancerIP | quote }}
